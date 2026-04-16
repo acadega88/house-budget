@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Expenses</h1>
+
+<div class="card">
+    <h2>Add Expense</h2>
+    <form method="post" action="/expenses/page">
+        <label>Amount</label>
+        <input type="number" step="0.01" name="amount" required>
+
+        <label>Description</label>
+        <input type="text" name="description" required>
+
+        <label>Merchant</label>
+        <input type="text" name="merchant">
+
+        <label>Date</label>
+        <input type="date" name="date_value">
+
+        <button type="submit">Save</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>All Expenses</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Description</th>
+                <th>Merchant</th>
+                <th>Category</th>
+                <th>Review</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for expense in expenses %}
+            <tr>
+                <td>{{ expense.date }}</td>
+                <td>{{ expense.amount }}</td>
+                <td>{{ expense.description }}</td>
+                <td>{{ expense.merchant or "" }}</td>
+                <td>{{ expense.category or "" }}</td>
+                <td>{{ expense.needs_review }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
