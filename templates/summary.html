@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Summary</h1>
+
+<div class="card">
+    <h2>By Category</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in by_category %}
+            <tr>
+                <td>{{ item.category }}</td>
+                <td>{{ item.total }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h2>By Merchant and Category</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Merchant</th>
+                <th>Category</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in by_merchant %}
+            <tr>
+                <td>{{ item.merchant or "" }}</td>
+                <td>{{ item.category }}</td>
+                <td>{{ item.total }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}</content>
+<parameter name="filePath">/home/enda/projects/house-budget/templates/summary.html

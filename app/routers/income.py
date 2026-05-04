@@ -1,4 +1,6 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Form, Request
+from fastapi.responses import RedirectResponse
+from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -6,6 +8,7 @@ from app.models import Income
 from app.schemas import IncomeCreate
 
 router = APIRouter(prefix="/income", tags=["income"])
+templates = Jinja2Templates(directory="templates")
 
 
 @router.post("")
@@ -35,3 +38,32 @@ def get_income(db: Session = Depends(get_db)):
         }
         for i in items
     ]
+
+
+@router.get("/page")
+def income_page(request: Request, db: Session = Depends(get_db)):
+    incomes = get_income(db)
+
+    return templates.TemplateResponse(
+        request=request,
+        name="income.html",
+        context={"request": request, "incomes": incomes},
+    )
+
+
+@router.post("/page")
+def create_income_from_form(
+    month: str = Form(...),
+    source_name: str = Form(...),
+    amount: float = Form(...),
+    db: Session = Depends(get_db),
+):
+    entry = Income(
+        month=month,
+        source_name=source_name,
+        amount=amount,
+    )
+    db.add(entry)
+    db.commit()
+
+    return RedirectResponse(url="/income/page", status_code=303)

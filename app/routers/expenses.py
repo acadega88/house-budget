@@ -162,3 +162,59 @@ def create_expense_from_form(
     db.commit()
 
     return RedirectResponse(url="/expenses/page", status_code=303)
+
+
+@router.get("/needs-review/page")
+def needs_review_page(request: Request, db: Session = Depends(get_db)):
+    expenses = db.query(Expense).filter(Expense.needs_review.is_(True)).all()
+
+    expense_rows = [
+        {
+            "id": str(e.id),
+            "date": str(e.date),
+            "amount": float(e.amount),
+            "description": e.description,
+            "merchant": e.merchant,
+            "category": e.category.display_name_sr if e.category else None,
+            "needs_review": e.needs_review,
+        }
+        for e in expenses
+    ]
+
+    categories = db.query(Category).order_by(Category.display_name_sr).all()
+
+    category_list = [
+        {
+            "name": c.name,
+            "display_name_sr": c.display_name_sr,
+        }
+        for c in categories
+    ]
+
+    return templates.TemplateResponse(
+        request=request,
+        name="needs_review.html",
+        context={"request": request, "expenses": expense_rows, "categories": category_list},
+    )
+
+
+@router.post("/{expense_id}/review-form")
+def review_expense_from_form(
+    expense_id: UUID,
+    category_name: str = Form(...),
+    db: Session = Depends(get_db),
+):
+    expense = db.query(Expense).filter(Expense.id == expense_id).first()
+    if not expense:
+        raise HTTPException(status_code=404, detail="Expense not found")
+
+    category = db.query(Category).filter(Category.name == category_name).first()
+    if not category:
+        raise HTTPException(status_code=404, detail="Category not found")
+
+    expense.category_id = category.id
+    expense.needs_review = False
+
+    db.commit()
+
+    return RedirectResponse(url="/expenses/needs-review/page", status_code=303)

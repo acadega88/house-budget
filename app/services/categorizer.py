@@ -7,6 +7,12 @@ CATEGORY_KEYWORDS = {
         "jaja",
         "banana",
         "jabuka",
+        "krompir",
+        "luk",
+        "paradajz",
+        "kupus",
+        "meso",
+        "riba",
     ],
     "household": [
         "deterdzent",
@@ -16,15 +22,35 @@ CATEGORY_KEYWORDS = {
         "ubrusi",
         "toalet papir",
         "sundjer",
+        "sapun",
+        "pasta za zube",
+        "sampon",
     ],
     "coffee": [
         "kafa",
         "nes",
+        "cappuccino",
+        "espresso",
     ],
     "hobbies": [
         "igracka",
         "sminka",
         "sekira",
+        "knjiga",
+        "film",
+        "muzika",
+    ],
+    "shopping": [
+        "majica",
+        "pantalone",
+        "cipele",
+        "torba",
+    ],
+    "restaurants": [
+        "restoran",
+        "pica",
+        "pizza",
+        "hamburger",
     ],
 }
 

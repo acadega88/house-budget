@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
+from fastapi.templating import Jinja2Templates
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
@@ -6,6 +7,7 @@ from app.database import get_db
 from app.models import Category, Expense, Income
 
 router = APIRouter(prefix="/summary", tags=["summary"])
+templates = Jinja2Templates(directory="templates")
 
 
 @router.get("/by-category")
@@ -59,3 +61,15 @@ def monthly_summary(month: str, db: Session = Depends(get_db)):
         "expense_total": float(expense_total),
         "remaining": float(income_total) - float(expense_total),
     }
+
+
+@router.get("/page")
+def summary_page(request: Request, db: Session = Depends(get_db)):
+    by_category = summary_by_category(db)
+    by_merchant = summary_by_merchant_category(db)
+
+    return templates.TemplateResponse(
+        request=request,
+        name="summary.html",
+        context={"request": request, "by_category": by_category, "by_merchant": by_merchant},
+    )
